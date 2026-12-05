@@ -84,7 +84,17 @@
         h('li', {}, h('span', { class: `badge ${ok ? 'badge-ok' : 'badge-bad'}` }, ok ? 'OK' : 'FAIL'), ` ${n} (${info})`))));
       setLoading(runBtn, false);
     } }, 'Run API check');
-    document.getElementById('api-actions').append(runBtn);
+    const tryOne = async () => {
+      apiPanel.showLoading(2);
+      try {
+        await request(apis.IFSC);
+        apiPanel.showContent(h('div', { class: 'state' }, h('h3', {}, 'The request worked')));
+      } catch (e) {
+        apiPanel.showError(e, tryOne);
+      }
+    };
+    const oneBtn = h('button', { class: 'btn btn-outline', type: 'button', onClick: tryOne }, 'Test one request with error handling');
+    document.getElementById('api-actions').append(runBtn, ' ', oneBtn);
   </script>
 </body>
 </html>

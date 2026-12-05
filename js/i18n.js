@@ -34,6 +34,18 @@ const dictionary = {
     'unit.lakh': 'lakh', 'unit.crore': 'crore',
     'field.pin.label': 'PIN code', 'field.pin.hint': '6 digits, for example 110001',
     'recent.clear.title': 'Clear recent searches?', 'recent.clear.msg': 'This removes the searches saved on this device.', 'recent.clear.confirm': 'Clear',
+    'btn.search': 'Search', 'btn.copy': 'Copy', copied: 'Copied to clipboard',
+    copyfail: "Couldn't copy. Select the text and copy it yourself.", yes: 'yes', no: 'no',
+    'pin.summary.one': '1 post office for PIN {pin} in {district}, {state}',
+    'pin.summary.many': '{n} post offices for PIN {pin} in {district}, {state}',
+    'pin.delivery': 'Delivery office', 'pin.nodelivery': 'No delivery', 'pin.listLabel': 'Post offices for this PIN code',
+    'field.ifsc.label': 'IFSC', 'field.ifsc.hint': '11 characters, for example HDFC0000001',
+    'ifsc.modes': 'Payment modes', 'ifsc.address': 'Address', 'ifsc.city': 'City', 'ifsc.district': 'District',
+    'ifsc.state': 'State', 'ifsc.micr': 'MICR', 'ifsc.swift': 'SWIFT', 'ifsc.contact': 'Phone',
+    'cur.amount': 'Amount', 'cur.from': 'From', 'cur.to': 'To', 'cur.swap': 'Swap currencies',
+    'cur.rate': '1 {from} = {rate} {to}', 'cur.updated': 'Rates updated {date}',
+    'cur.stale': "Couldn't refresh the rates, so these saved rates may be out of date.",
+    'cur.empty': 'Enter an amount to convert.', 'err.amount': 'Enter an amount below 1 trillion.',
     'lang.other': 'हिन्दी',
   },
   hi: {
@@ -69,6 +81,18 @@ const dictionary = {
     'unit.lakh': 'लाख', 'unit.crore': 'करोड़',
     'field.pin.label': 'पिन कोड', 'field.pin.hint': '6 अंक, जैसे 110001',
     'recent.clear.title': 'हाल की खोजें हटाएँ?', 'recent.clear.msg': 'इससे इस डिवाइस पर सहेजी गई खोजें हट जाएँगी।', 'recent.clear.confirm': 'हटाएँ',
+    'btn.search': 'खोजें', 'btn.copy': 'कॉपी करें', copied: 'कॉपी हो गया',
+    copyfail: 'कॉपी नहीं हो सका। टेक्स्ट चुनकर खुद कॉपी करें।', yes: 'हाँ', no: 'नहीं',
+    'pin.summary.one': '1 डाकघर, पिन {pin}, {district}, {state}',
+    'pin.summary.many': '{n} डाकघर, पिन {pin}, {district}, {state}',
+    'pin.delivery': 'डिलीवरी वाला डाकघर', 'pin.nodelivery': 'डिलीवरी नहीं', 'pin.listLabel': 'इस पिन कोड के डाकघर',
+    'field.ifsc.label': 'IFSC', 'field.ifsc.hint': '11 अक्षर, जैसे HDFC0000001',
+    'ifsc.modes': 'भुगतान के तरीके', 'ifsc.address': 'पता', 'ifsc.city': 'शहर', 'ifsc.district': 'ज़िला',
+    'ifsc.state': 'राज्य', 'ifsc.micr': 'MICR', 'ifsc.swift': 'SWIFT', 'ifsc.contact': 'फ़ोन',
+    'cur.amount': 'राशि', 'cur.from': 'से', 'cur.to': 'में', 'cur.swap': 'मुद्राएँ अदला-बदली करें',
+    'cur.rate': '1 {from} = {rate} {to}', 'cur.updated': 'दरें अपडेट हुईं: {date}',
+    'cur.stale': 'दरें ताज़ा नहीं हो सकीं, इसलिए ये सहेजी हुई दरें पुरानी हो सकती हैं।',
+    'cur.empty': 'बदलने के लिए राशि डालें।', 'err.amount': 'एक ट्रिलियन से कम राशि डालें।',
     'lang.other': 'English',
   },
 };
@@ -78,6 +102,8 @@ if (!dictionary[current]) current = 'en';
 
 export const getLang = () => current;
 export const t = (key) => dictionary[current][key] ?? dictionary.en[key] ?? key;
+/* Translate with {placeholders}: tf('cur.rate', { from: 'USD' }) */
+export const tf = (key, vars = {}) => t(key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
 export function setLang(lang) {
   if (!dictionary[lang]) return;
