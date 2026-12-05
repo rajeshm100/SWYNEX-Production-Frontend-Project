@@ -129,3 +129,26 @@
 .convert-out p { margin: 0 0 var(--space-1); }
 .convert-from { color: var(--ink-muted); font-size: var(--fs-lg); }
 .convert-to { font-size: var(--fs-xl); font-weight: 800; overflow-wrap: anywhere; }
+
+/* ---------- Stage 4: weather, recent searches, polish ---------- */
+[hidden] { display: none !important; }
+
+.recent { margin-top: var(--space-4); }
+.recent-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.recent-title { margin: 0; font-size: var(--fs-base); }
+.small-btn { min-height: 40px; font-size: var(--fs-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.chip {
+  min-height: 40px; padding: 0 var(--space-3); font: inherit; font-size: var(--fs-sm); color: var(--ink);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}
+.chip:hover { border-color: var(--accent); }
+
+.wx-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); }
+.wx-temp { font-size: var(--fs-hero); font-weight: 800; line-height: 1; }
+.wx-desc { font-size: var(--fs-lg); }
+.forecast { border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.fc-day { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.fc-day:last-child { border-bottom: 0; }
+.fc-main, .fc-side { display: grid; }
+.fc-side { text-align: right; }

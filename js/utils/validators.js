@@ -17,3 +17,10 @@ export function validateIfsc(value) {
 export function validateRequired(value) {
   return value.trim() ? null : 'err.required';
 }
+
+/* City names: letters in any script, spaces, dots, hyphens and apostrophes; at least 2 characters. */
+export function validateCity(value) {
+  const v = value.trim();
+  if (!v) return 'err.required';
+  return v.length >= 2 && /^[\p{L}\p{M}\s.'-]+$/u.test(v) ? null : 'err.city';
+}

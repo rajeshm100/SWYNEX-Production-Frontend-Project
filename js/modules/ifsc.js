@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { Field } from '../components/field.js';
 import { Button, setLoading } from '../components/button.js';
 import { ResultPanel } from '../components/feedback.js';
+import { RecentSearches } from '../components/recent.js';
 import { DetailList } from '../components/details.js';
 import { lookupIfsc } from '../api/ifsc.js';
 import { latestRequest } from '../api/apiClient.js';
@@ -25,7 +26,12 @@ export function initIfsc(section) {
   const button = Button({ labelKey: 'btn.search', type: 'submit' });
   const form = h('form', { class: 'search-form', novalidate: true, onSubmit: (e) => { e.preventDefault(); search(); } },
     field.el, button);
-  section.append(form, panel.el);
+  const recent = RecentSearches({
+    key: 'recent-ifsc',
+    onSelect: (item) => { field.input.value = item.value; field.clearError(); search(); },
+    onClear: () => field.focus(),
+  });
+  section.append(form, recent.el, panel.el);
 
   async function search() {
     const errorKey = validateIfsc(field.value);
@@ -37,6 +43,7 @@ export function initIfsc(section) {
     panel.showLoading(4);
     try {
       const data = await lookupIfsc(code, { signal });
+      recent.add({ value: data.ifsc, label: `${data.ifsc} – ${data.bank}` });
       view = () => renderBranch(data);
       panel.showContent(view());
     } catch (err) {

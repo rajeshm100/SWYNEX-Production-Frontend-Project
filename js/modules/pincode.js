@@ -3,6 +3,7 @@ import { t, tf } from '../i18n.js';
 import { Field } from '../components/field.js';
 import { Button, setLoading } from '../components/button.js';
 import { ResultPanel } from '../components/feedback.js';
+import { RecentSearches } from '../components/recent.js';
 import { lookupPin } from '../api/pincode.js';
 import { latestRequest } from '../api/apiClient.js';
 import { isAborted } from '../api/errors.js';
@@ -21,7 +22,12 @@ export function initPincode(section) {
   const button = Button({ labelKey: 'btn.search', type: 'submit' });
   const form = h('form', { class: 'search-form', novalidate: true, onSubmit: (e) => { e.preventDefault(); search(); } },
     field.el, button);
-  section.append(form, panel.el);
+  const recent = RecentSearches({
+    key: 'recent-pin',
+    onSelect: (item) => { field.input.value = item.value; field.clearError(); search(); },
+    onClear: () => field.focus(),
+  });
+  section.append(form, recent.el, panel.el);
 
   async function search() {
     const errorKey = validatePin(field.value);
@@ -33,6 +39,7 @@ export function initPincode(section) {
     panel.showLoading(4);
     try {
       const offices = await lookupPin(pin, { signal });
+      recent.add({ value: pin, label: `${pin} – ${offices[0].district}` });
       view = () => renderOffices(pin, offices);
       panel.showContent(view());
     } catch (err) {
