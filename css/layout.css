@@ -26,7 +26,7 @@
 .site-nav a:hover, .site-nav a.is-active { color: var(--accent-text); }
 
 @media (min-width: 768px) {
-  .menu-btn { display: none; }
+  .header-actions .menu-btn { display: none; } /* needs 2 classes to beat .btn's display */
   .site-nav { position: static; display: block; border: 0; padding: 0; background: none; margin-left: auto; }
   .site-nav ul { flex-direction: row; gap: var(--space-6); }
   .site-nav a { padding: var(--space-2) 0; border-bottom: 2px solid transparent; }
