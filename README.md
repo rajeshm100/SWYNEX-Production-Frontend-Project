@@ -3,13 +3,15 @@
 Everyday tools for people in India, in one fast page: **PIN code finder**, **IFSC lookup**, **weather** and a
 **currency converter**. Built with plain HTML, CSS and JavaScript (ES modules). No frameworks and no build step.
 
-**Live site:** _add your GitHub Pages URL here_
-**Repository:** _add your GitHub repo URL here_
+_[**Live site:**](https://rajeshm100.github.io/nagrik-saathi/)_
+
+_[**Repository:**](https://github.com/rajeshm100/nagrik-saathi)_
 
 ![Screenshot](assets/screenshot.png)
 _Add a screenshot (or GIF) at `assets/screenshot.png`._
 
 ## Features
+
 - **PIN code finder:** post offices, branch type, delivery status, district and state.
 - **IFSC lookup:** bank, branch, address, MICR, SWIFT, phone, and UPI/NEFT/RTGS/IMPS support, with a copy button.
 - **Weather:** search an Indian city for current conditions and a 5-day forecast, with other matches for places that share a name.
@@ -18,6 +20,7 @@ _Add a screenshot (or GIF) at `assets/screenshot.png`._
 - **English and Hindi** interface, **light and dark** themes (both remembered).
 
 ## Engineering highlights
+
 - **Reusable components** (`js/components`): button, field with validation, loading skeleton, error and empty states,
   result panel, toast, confirm dialog, detail list, recent searches.
 - **API client** (`js/api/apiClient.js`): timeout, retry with exponential backoff, cancellation, JSON checks.
@@ -32,6 +35,7 @@ _Add a screenshot (or GIF) at `assets/screenshot.png`._
 - **Responsive:** mobile-first CSS with Grid and Flexbox, and CSS variables for theming.
 
 ## Project structure
+
 ```
 nagrik-saathi/
 ├── index.html, 404.html, components-demo.html
@@ -46,16 +50,19 @@ nagrik-saathi/
 ```
 
 ## Run locally
+
 ES modules need a server. In VS Code, install **Live Server** and choose "Open with Live Server",
 or run `python -m http.server 5500` in this folder and open http://localhost:5500.
 
 `components-demo.html` is a developer page showing every component state and a live API/CORS check.
 
 ## Deploy (GitHub Pages)
+
 Settings → Pages → Deploy from a branch → `main` / root. The site is served from a sub-path, so all file
 paths in the project are relative.
 
 ## Data sources
+
 - India Post PIN data: [api.postalpincode.in](https://api.postalpincode.in)
 - IFSC data: [Razorpay IFSC](https://ifsc.razorpay.com)
 - Weather and geocoding: [Open-Meteo](https://open-meteo.com) (free for non-commercial use)

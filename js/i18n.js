@@ -4,8 +4,8 @@ const dictionary = {
   en: {
     skip: 'Skip to content',
     'nav.pin': 'PIN code', 'nav.ifsc': 'IFSC', 'nav.weather': 'Weather', 'nav.currency': 'Currency',
-    'hero.title': 'Everyday tools for everyday India',
-    'hero.sub': 'Find a PIN code, check a bank branch, see the weather in your city or convert rupees. No sign-up needed.',
+    'hero.title': 'PIN codes, IFSC, weather and rupees in one place',
+    'hero.sub': 'Free to use, with no sign-up needed. Available in English and Hindi.',
     'pin.title': 'PIN code finder',
     'pin.desc': 'Enter a 6-digit PIN code to see its post offices, district and state.',
     'ifsc.title': 'IFSC lookup',
@@ -60,8 +60,8 @@ const dictionary = {
   hi: {
     skip: 'सीधे सामग्री पर जाएँ',
     'nav.pin': 'पिन कोड', 'nav.ifsc': 'IFSC', 'nav.weather': 'मौसम', 'nav.currency': 'मुद्रा',
-    'hero.title': 'रोज़मर्रा के काम के लिए ज़रूरी टूल',
-    'hero.sub': 'पिन कोड खोजें, बैंक शाखा देखें, अपने शहर का मौसम जानें या रुपये बदलें। साइन-अप की ज़रूरत नहीं।',
+    'hero.title': 'पिन कोड, IFSC, मौसम और रुपये, सब एक जगह',
+    'hero.sub': 'इस्तेमाल मुफ़्त है और साइन-अप की ज़रूरत नहीं। हिंदी और अंग्रेज़ी दोनों में उपलब्ध।',
     'pin.title': 'पिन कोड खोजें',
     'pin.desc': '6 अंकों का पिन कोड डालें और उसके डाकघर, ज़िला और राज्य देखें।',
     'ifsc.title': 'IFSC खोजें',
