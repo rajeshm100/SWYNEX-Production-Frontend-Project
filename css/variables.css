@@ -1,0 +1,48 @@
+:root {
+  /* Palette: saffron, chakra navy, India-green */
+  --saffron: #E8700A;
+  --saffron-text: #A84B00;
+  --navy: #14213D;
+  --green: #1B7F4B;
+  --red: #C62828;
+
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-2: #EEF1F5;
+  --ink: #14213D;
+  --ink-muted: #4A5568;
+  --border: #D5DBE4;
+  --accent: var(--saffron);
+  --accent-ink: #14213D;
+  --accent-text: var(--saffron-text);
+  --focus: #0B5FFF;
+
+  --font: "Mukta", system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --fs-hero: clamp(2.1rem, 1.4rem + 3.4vw, 3.75rem);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --header-h: 64px;
+  --max-w: 1040px;
+}
+
+[data-theme="dark"] {
+  --bg: #0D1320;
+  --surface: #151E2F;
+  --surface-2: #1D2840;
+  --ink: #E9EDF5;
+  --ink-muted: #A9B4C8;
+  --border: #2B3956;
+  --accent: #FF9A3D;
+  --accent-ink: #111A2C;
+  --accent-text: #FFB066;
+  --focus: #7FB0FF;
+  --green: #4FC38A;
+  --red: #FF8A8A;
+}

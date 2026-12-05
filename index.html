@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nagrik Saathi – everyday tools for India</title>
+  <meta name="description" content="Look up PIN codes and IFSC codes, check the weather and convert currency, all in one place.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <script>
+    /* Apply saved theme before first paint to avoid a flash */
+    try {
+      var t = localStorage.getItem('ns:theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.lang = localStorage.getItem('ns:lang') || 'en';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nagrik Saathi home">
+        <img src="./assets/favicon.svg" alt="" width="28" height="28">
+        <span>Nagrik Saathi</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#pincode" data-i18n="nav.pin">PIN code</a></li>
+          <li><a href="#ifsc" data-i18n="nav.ifsc">IFSC</a></li>
+          <li><a href="#weather" data-i18n="nav.weather">Weather</a></li>
+          <li><a href="#currency" data-i18n="nav.currency">Currency</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" id="lang-toggle" type="button" aria-label="Switch language">हिन्दी</button>
+        <button class="btn btn-ghost icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="icon-moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/><g class="icon-sun" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+        <button class="btn btn-ghost icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="hero-greeting" lang="hi">नमस्ते</p>
+        <h1 data-i18n="hero.title">Everyday tools for everyday India</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Find a PIN code, check a bank branch, see the weather in your city or convert rupees. No sign-up needed.</p>
+        <ul class="quick-links">
+          <li><a class="btn btn-primary" href="#pincode" data-i18n="nav.pin">PIN code</a></li>
+          <li><a class="btn btn-outline" href="#ifsc" data-i18n="nav.ifsc">IFSC</a></li>
+          <li><a class="btn btn-outline" href="#weather" data-i18n="nav.weather">Weather</a></li>
+          <li><a class="btn btn-outline" href="#currency" data-i18n="nav.currency">Currency</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="container modules">
+      <section class="module" id="pincode" aria-labelledby="pincode-h">
+        <h2 id="pincode-h" data-i18n="pin.title">PIN code finder</h2>
+        <p class="muted" data-i18n="pin.desc">Enter a 6-digit PIN code to see its post offices, district and state.</p>
+        <div class="placeholder" data-i18n="soon">This tool is coming in the next stage.</div>
+      </section>
+
+      <section class="module" id="ifsc" aria-labelledby="ifsc-h">
+        <h2 id="ifsc-h" data-i18n="ifsc.title">IFSC lookup</h2>
+        <p class="muted" data-i18n="ifsc.desc">Enter an 11-character IFSC to see the bank, branch and supported payment modes.</p>
+        <div class="placeholder" data-i18n="soon">This tool is coming in the next stage.</div>
+      </section>
+
+      <section class="module" id="weather" aria-labelledby="weather-h">
+        <h2 id="weather-h" data-i18n="weather.title">Weather</h2>
+        <p class="muted" data-i18n="weather.desc">Search an Indian city for today's weather and a 5-day forecast.</p>
+        <div class="placeholder" data-i18n="soon">This tool is coming in the next stage.</div>
+      </section>
+
+      <section class="module" id="currency" aria-labelledby="currency-h">
+        <h2 id="currency-h" data-i18n="currency.title">Currency converter</h2>
+        <p class="muted" data-i18n="currency.desc">Convert rupees to other currencies using the latest daily rates.</p>
+        <div class="placeholder" data-i18n="soon">This tool is coming in the next stage.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer.credits">Data from India Post (api.postalpincode.in), Razorpay IFSC, Open-Meteo and ExchangeRate-API.</p>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
