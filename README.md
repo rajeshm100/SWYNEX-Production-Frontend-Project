@@ -3,12 +3,11 @@
 Everyday tools for people in India, in one fast page: **PIN code finder**, **IFSC lookup**, **weather** and a
 **currency converter**. Built with plain HTML, CSS and JavaScript (ES modules). No frameworks and no build step.
 
-_[**Live site:**](https://rajeshm100.github.io/nagrik-saathi/)_
+_[**Live site:**](https://rajeshm100.github.io/SWYNEX-Production-Frontend-Project/)_
 
-_[**Repository:**](https://github.com/rajeshm100/nagrik-saathi)_
+_[**Repository:**](https://github.com/rajeshm100/SWYNEX-Production-Frontend-Project)_
 
 ![Screenshot](assets/screenshot.png)
-_Add a screenshot (or GIF) at `assets/screenshot.png`._
 
 ## Features
 
@@ -46,7 +45,7 @@ nagrik-saathi/
 │   ├── components/  navbar, themeToggle, langToggle, button, field, feedback, toast, modal, details, recent
 │   ├── modules/     pincode, ifsc, weather, currency
 │   └── utils/       dom, storage, validators, formatters, debounce, clipboard, weatherCodes
-└── assets/
+└── assets/     favicon, screenshot
 ```
 
 ## Run locally
