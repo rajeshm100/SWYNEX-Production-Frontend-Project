@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Component demo – Nagrik Saathi</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <main class="container" style="padding-block:2rem;display:grid;gap:1.5rem">
+    <div>
+      <h1 style="font-size:2rem">Component demo</h1>
+      <p class="muted">Developer page for checking every component state and the live API calls. <a href="./">Back to the app</a></p>
+    </div>
+    <section class="module"><h2>Result panel states</h2><div id="actions" style="display:flex;flex-wrap:wrap;gap:.5rem"></div><div id="panel-slot"></div></section>
+    <section class="module"><h2>PIN field validation</h2><div id="field-slot"></div></section>
+    <section class="module"><h2>Live API check</h2><p class="muted">Calls each API from the browser to confirm CORS works.</p><div id="api-actions"></div><div id="api-slot"></div></section>
+  </main>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { h } from './js/utils/dom.js';
+    import { Button, setLoading } from './js/components/button.js';
+    import { Field } from './js/components/field.js';
+    import { ResultPanel } from './js/components/feedback.js';
+    import { showToast } from './js/components/toast.js';
+    import { confirmDialog } from './js/components/modal.js';
+    import { ApiError, request } from './js/api/apiClient.js';
+    import { validatePin, digitsOnly } from './js/utils/validators.js';
+    import { formatINR, formatLakhCrore } from './js/utils/formatters.js';
+
+    const panel = ResultPanel();
+    document.getElementById('panel-slot').append(panel.el);
+    const demo = (label, fn) => document.getElementById('actions').append(
+      h('button', { class: 'btn btn-outline', type: 'button', onClick: fn }, label));
+
+    demo('Loading', () => panel.showLoading());
+    demo('Timeout', () => panel.showError(new ApiError('TIMEOUT', 't'), () => showToast('Retry clicked')));
+    demo('Offline', () => panel.showError(new ApiError('OFFLINE', 'o'), () => showToast('Retry clicked')));
+    demo('Server error', () => panel.showError(new ApiError('HTTP', '500', { status: 500 }), () => showToast('Retry clicked')));
+    demo('Not found', () => panel.showError(new ApiError('NOT_FOUND', 'n', { status: 404 })));
+    demo('Empty', () => panel.showEmpty({ hintKey: 'err.notfound.hint' }));
+    demo('Success', () => panel.showContent(h('div', { class: 'state' },
+      h('h3', {}, formatINR(12345678.5)), h('p', {}, formatLakhCrore(12345678.5)),
+      h('span', { class: 'badge badge-ok' }, 'UPI'), h('span', { class: 'badge badge-warn' }, 'Non-Delivery'))));
+    demo('Toast', () => showToast('Copied to clipboard'));
+    demo('Error toast', () => showToast('Could not save', { type: 'error' }));
+    demo('Modal', async () => {
+      const ok = await confirmDialog({ titleKey: 'recent.clear.title', messageKey: 'recent.clear.msg', confirmKey: 'recent.clear.confirm' });
+      showToast(ok ? 'Confirmed' : 'Cancelled');
+    });
+
+    const pin = Field({
+      id: 'pin', labelKey: 'field.pin.label', hintKey: 'field.pin.hint', inputMode: 'numeric', maxLength: 6,
+      transform: digitsOnly, onEnter: () => check(),
+    });
+    const check = () => {
+      const key = validatePin(pin.value);
+      if (key) pin.setError(key); else showToast(`PIN ${pin.value} looks valid`);
+    };
+    document.getElementById('field-slot').append(pin.el, Button({ labelKey: 'btn.confirm', onClick: check }));
+
+    const apis = {
+      'PIN code': 'https://api.postalpincode.in/pincode/110001',
+      'IFSC': 'https://ifsc.razorpay.com/HDFC0000001',
+      'Weather search': 'https://geocoding-api.open-meteo.com/v1/search?name=Pune&country_code=IN',
+      'Currency': 'https://open.er-api.com/v6/latest/INR',
+    };
+    const apiPanel = ResultPanel();
+    document.getElementById('api-slot').append(apiPanel.el);
+    const runBtn = h('button', { class: 'btn btn-primary', type: 'button', onClick: async () => {
+      setLoading(runBtn, true); apiPanel.showLoading(4);
+      const rows = [];
+      for (const [name, url] of Object.entries(apis)) {
+        const t0 = performance.now();
+        try { await request(url, { retries: 0 }); rows.push([name, true, `${Math.round(performance.now() - t0)} ms`]); }
+        catch (e) { rows.push([name, false, e.code || e.message]); }
+      }
+      apiPanel.showContent(h('ul', { class: 'state', style: 'list-style:none' }, rows.map(([n, ok, info]) =>
+        h('li', {}, h('span', { class: `badge ${ok ? 'badge-ok' : 'badge-bad'}` }, ok ? 'OK' : 'FAIL'), ` ${n} (${info})`))));
+      setLoading(runBtn, false);
+    } }, 'Run API check');
+    document.getElementById('api-actions').append(runBtn);
+  </script>
+</body>
+</html>
